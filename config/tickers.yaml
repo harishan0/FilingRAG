@@ -1,0 +1,31 @@
+tickers:
+  - ticker: MU
+    cik: "0000723125"
+    name: Micron Technology Inc.
+  - ticker: IREN
+    cik: "0001878848"
+    name: Iris Energy Limited
+  - ticker: NBIS
+    cik: "0001512228"
+    name: Nebius Group N.V.
+  - ticker: NVDA
+    cik: "0001045810"
+    name: NVIDIA Corporation
+  - ticker: AVGO
+    cik: "0001730168"
+    name: Broadcom Inc.
+  - ticker: SMCI
+    cik: "0001375365"
+    name: Super Micro Computer Inc.
+  - ticker: META
+    cik: "0001326801"
+    name: Meta Platforms Inc.
+  - ticker: AMZN
+    cik: "0001018724"
+    name: Amazon.com Inc.
+  - ticker: GOOGL
+    cik: "0001652044"
+    name: Alphabet Inc.
+  - ticker: DUOL
+    cik: "0001562088"
+    name: Duolingo Inc.
