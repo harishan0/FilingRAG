@@ -36,12 +36,13 @@ def main(
 
     MANIFEST_PATH.parent.mkdir(parents=True, exist_ok=True)
     payload = [e.to_dict() for e in entries]
-    MANIFEST_PATH.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    out_path = MANIFEST_PATH.with_name("manifest.dry_run.json") if dry_run else MANIFEST_PATH
+    out_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
 
     ok = sum(1 for e in entries if e.status in {"ok", "cached", "dry_run"})
     missing = sum(1 for e in entries if e.status == "missing")
     errors = sum(1 for e in entries if str(e.status).startswith("error"))
-    typer.echo(f"Wrote manifest: {MANIFEST_PATH}")
+    typer.echo(f"Wrote manifest: {out_path}")
     typer.echo(f"Entries={len(entries)} ok/cached={ok} missing={missing} errors={errors}")
 
 
