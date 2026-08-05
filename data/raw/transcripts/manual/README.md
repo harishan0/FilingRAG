@@ -17,4 +17,4 @@ Examples:
 
 1. Prefer plain text (not PDF) when possible.
 2. Include speaker labels (`CEO Name: ...`) so section-aware chunking works.
-3. Re-run `python scripts/fetch_corpus.py` after adding files ? the transcript fallback chain will pick them up.
+3. Re-run `python scripts/fetch_corpus.py` after adding files — the transcript fallback chain will pick them up.

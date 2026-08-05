@@ -8,6 +8,7 @@ version = "0.1.0"
 description = "Agentic RAG over SEC filings and earnings calls"
 readme = "README.md"
 requires-python = ">=3.10"
+license = { text = "MIT" }
 dependencies = [
     "edgartools>=3.0.0",
     "rank-bm25>=0.2.2",
@@ -31,3 +32,7 @@ dev = ["pytest>=8.0.0", "jupyter>=1.0.0", "ipykernel>=6.0.0"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
