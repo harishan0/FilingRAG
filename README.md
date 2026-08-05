@@ -1,19 +1,21 @@
 # FilingRAG
 
-Agentic RAG over SEC filings and earnings calls: hybrid search (BM25 + dense), cross-encoder reranking, query decomposition, bounded self-correction, and RAGAS-style evaluation.
+Agentic RAG over SEC filings (and optional earnings transcripts): hybrid search (BM25 + dense), cross-encoder reranking, query decomposition, bounded self-correction, and RAGAS-style evaluation.
+
+**Public corpus policy:** this repo does **not** ship downloaded SEC filings, indexes, or raw eval transcripts. Real data is fetched locally; a synthetic seed script supports offline smoke tests.
 
 ## Eval results (above the fold)
 
-Offline smoke eval on a **15-document synthetic demo corpus** over **20 labeled questions**, scored with the harness heuristic fallback (no `OPENAI_API_KEY`). These numbers are a **stand-in** until you re-run on a real EDGAR/transcript corpus with `gpt-4o-mini` as generator + RAGAS/LLM judge.
+Local run on a **27-document real SEC corpus** (9 tickers × latest 10-K + 2× 10-Q) over **30 labeled questions**, scored with OpenAI `gpt-4o-mini` as generator + judge. Aggregate metrics only; raw `data/eval_results/*.jsonl` (which embed filing excerpts) stay local and gitignored.
 
 | Metric | Baseline (dense-only) | Full pipeline | Delta |
 |---|---:|---:|---:|
-| faithfulness | 1.0000 | 1.0000 | +0.0000 |
-| answer_relevancy | 0.3186 | 0.3181 | -0.0005 |
-| context_precision | 0.9900 | 0.9875 | -0.0025 |
-| context_recall | 0.7225 | 0.6962 | -0.0263 |
+| faithfulness | 0.7433 | 0.8267 | +0.0834 |
+| answer_relevancy | 0.8000 | 0.8933 | +0.0933 |
+| context_precision | 0.7400 | 0.7867 | +0.0467 |
+| context_recall | 0.7067 | 0.7967 | +0.0900 |
 
-**How to read this:** on a tiny synthetic corpus with offline stub answers, dense-only already retrieves almost everything, so hybrid/rerank/decomposition do not move heuristic scores. Re-run with a real multi-hop corpus + LLM generation; expect the full pipeline to win on comparison/temporal questions via decomposition + rerank. See tracked summary in [docs/eval_report.md](docs/eval_report.md).
+Full pipeline beats baseline on all four metrics. Details: [docs/eval_report.md](docs/eval_report.md), [docs/failure_cases.md](docs/failure_cases.md), [docs/corpus_coverage.md](docs/corpus_coverage.md).
 
 ## Architecture
 
@@ -42,29 +44,60 @@ User Query
 [Eval Harness]  -- faithfulness, answer relevancy, context precision/recall vs baseline
 ```
 
+## Requirements
+
+- Python **3.10+**
+- Optional: `OPENAI_API_KEY` for LLM routing, generation, and RAGAS-style judging
+- Required for real EDGAR fetch: `SEC_USER_AGENT` with your name + email (SEC policy)
+- First index build downloads Hugging Face models (`BAAI/bge-base-en-v1.5`, `BAAI/bge-reranker-base`); expect several hundred MB and a slower first run on CPU
+
 ## Quickstart
 
 ```bash
 python -m venv .venv
-# Windows: .venv\Scripts\activate
-pip install -e .
-copy .env.example .env   # set OPENAI_API_KEY and SEC_USER_AGENT
 
-# Option A: synthetic demo corpus (offline smoke tests)
+# Windows
+.venv\Scripts\activate
+# macOS / Linux
+# source .venv/bin/activate
+
+pip install -e ".[dev]"
+
+# Windows
+copy .env.example .env
+# macOS / Linux
+# cp .env.example .env
+```
+
+Edit `.env`:
+
+- `OPENAI_API_KEY` — needed for full agentic answers and LLM eval (optional for offline retrieval smoke)
+- `SEC_USER_AGENT` — e.g. `FilingRAG your-email@example.com` (required for EDGAR)
+
+### Option A — offline synthetic demo (no API key, no SEC)
+
+```bash
 python scripts/seed_synthetic_corpus.py
 python scripts/build_index.py
-
-# Option B: real corpus
-python scripts/fetch_corpus.py
-python scripts/build_index.py
-
-# Query
-python scripts/query.py "What was IREN's total power capacity in their latest 10-Q?" --pipeline full
-python scripts/query.py "How do NVDA and MU characterize AI demand?" --pipeline baseline
-
-# Evaluate
-python scripts/run_eval.py --limit 20
+python scripts/query.py "What was IREN's total power capacity?" --pipeline baseline
+python -m pytest
 ```
+
+### Option B — real SEC corpus (recommended for portfolio eval)
+
+Do **not** mix synthetic and real documents in the same `data/` tree. Clear prior corpus/index if switching:
+
+```bash
+# Optional: remove previous local data (Windows PowerShell example)
+# Remove-Item -Recurse -Force data\raw\sec, data\processed, data\index -ErrorAction SilentlyContinue
+
+python scripts/fetch_corpus.py --skip-transcripts
+python scripts/build_index.py
+python scripts/query.py "What was IREN's total power capacity in their latest 10-Q?" --pipeline full
+python scripts/run_eval.py --limit 30
+```
+
+Transcript scraping (Motley Fool / Seeking Alpha) is optional and often brittle; prefer `--skip-transcripts` or drop files under `data/raw/transcripts/manual/` (see that folder’s README).
 
 ## Design decisions
 
@@ -80,18 +113,24 @@ python scripts/run_eval.py --limit 20
 
 ## Corpus
 
-Tickers: **MU, IREN, NBIS, NVDA, AVGO, SMCI, META, AMZN, GOOGL, DUOL**.
+Tickers in [config/tickers.yaml](config/tickers.yaml): **MU, IREN, NBIS, NVDA, AVGO, SMCI, META, AMZN, GOOGL, DUOL**.
 
-- SEC: latest 10-K + 2x 10-Q via `edgartools`
-- Transcripts: Motley Fool -> Seeking Alpha -> IR/manual (`data/raw/transcripts/manual/`)
+- SEC: latest 10-K + 2× 10-Q via `edgartools` (fetched locally, not committed)
+- NBIS: may lack standard 10-K/10-Q on EDGAR for a given fetch window — see [docs/corpus_coverage.md](docs/corpus_coverage.md)
+- Transcripts: optional Motley Fool → Seeking Alpha → IR/manual fallback
 
-## Failure case analysis
+## What is (and is not) in git
 
-See [docs/failure_cases.md](docs/failure_cases.md) for annotated examples from the smoke run.
+| Tracked | Gitignored (regenerate locally) |
+|---|---|
+| Source, scripts, config, docs | `.env` |
+| `eval/questions.jsonl` (labels only) | `data/raw/sec/**` (EDGAR text) |
+| `data/raw/transcripts/manual/README.md` | Indexes, chunks, eval JSONL/CSV under `data/` |
+| Synthetic seed script | Model / HF caches |
 
 ## Cost note
 
-Expect single-digit USD for a full 20-30 question RAGAS run on `gpt-4o-mini` (routing + sufficiency + generation + judge). Retrieval/reranking run entirely on CPU.
+Expect single-digit USD for a full 20–30 question RAGAS run on `gpt-4o-mini` (routing + sufficiency + generation + judge). Retrieval/reranking run on CPU.
 
 ## Repo map
 
@@ -102,4 +141,9 @@ Expect single-digit USD for a full 20-30 question RAGAS run on `gpt-4o-mini` (ro
 - `src/filingrag/agents/` — router, rewriter, sufficiency
 - `src/filingrag/pipeline/` — baseline + full
 - `eval/questions.jsonl` — labeled questions
-- `scripts/` — fetch, index, query, eval CLIs
+- `scripts/` — fetch, seed, index, query, eval CLIs
+- `tests/` — offline unit smoke tests
+
+## License
+
+MIT — see [LICENSE](LICENSE).
