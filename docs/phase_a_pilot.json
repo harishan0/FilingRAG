@@ -1,0 +1,1944 @@
+{
+  "bootstrap": {
+    "draws": 10000,
+    "percentiles": [
+      2.5,
+      97.5
+    ],
+    "seed": 42,
+    "unit": "question"
+  },
+  "comparisons": [
+    {
+      "backend": "lexical",
+      "estimate": {
+        "ci": [
+          0.1,
+          0.7
+        ],
+        "delta": 0.4,
+        "n": 10
+      },
+      "kind": "single",
+      "metric": "lexical_period_effect",
+      "model": "none",
+      "snapshot": "history",
+      "split": "dev"
+    },
+    {
+      "backend": "lexical",
+      "estimate": {
+        "ci": [
+          0.28,
+          0.68
+        ],
+        "delta": 0.48,
+        "n": 25
+      },
+      "kind": "all",
+      "metric": "lexical_period_effect",
+      "model": "none",
+      "snapshot": "history",
+      "split": "dev"
+    },
+    {
+      "backend": "lexical",
+      "estimate": {
+        "ci": [
+          0.5,
+          1.0
+        ],
+        "delta": 0.8,
+        "n": 10
+      },
+      "kind": "comparison",
+      "metric": "lexical_period_effect",
+      "model": "none",
+      "snapshot": "history",
+      "split": "dev"
+    },
+    {
+      "backend": "lexical",
+      "estimate": {
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "n": 5
+      },
+      "kind": "narrative",
+      "metric": "lexical_period_effect",
+      "model": "none",
+      "snapshot": "history",
+      "split": "dev"
+    },
+    {
+      "backend": "lexical",
+      "estimate": {
+        "ci": [
+          0.0,
+          0.5714285714285714
+        ],
+        "delta": 0.2857142857142857,
+        "n": 7
+      },
+      "kind": "single",
+      "metric": "lexical_period_effect",
+      "model": "none",
+      "snapshot": "small",
+      "split": "dev"
+    },
+    {
+      "backend": "lexical",
+      "estimate": {
+        "ci": [
+          0.2,
+          0.6666666666666666
+        ],
+        "delta": 0.4,
+        "n": 15
+      },
+      "kind": "all",
+      "metric": "lexical_period_effect",
+      "model": "none",
+      "snapshot": "small",
+      "split": "dev"
+    },
+    {
+      "backend": "lexical",
+      "estimate": {
+        "ci": [
+          1.0,
+          1.0
+        ],
+        "delta": 1.0,
+        "n": 4
+      },
+      "kind": "comparison",
+      "metric": "lexical_period_effect",
+      "model": "none",
+      "snapshot": "small",
+      "split": "dev"
+    },
+    {
+      "backend": "lexical",
+      "estimate": {
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "n": 4
+      },
+      "kind": "narrative",
+      "metric": "lexical_period_effect",
+      "model": "none",
+      "snapshot": "small",
+      "split": "dev"
+    },
+    {
+      "arm": "full",
+      "backend": "lexical",
+      "estimate": {
+        "ci": [
+          -0.42857142857142855,
+          0.0
+        ],
+        "delta": -0.14285714285714285,
+        "n": 7
+      },
+      "kind": "single",
+      "metric": "history_minus_small",
+      "model": "none",
+      "split": "dev"
+    },
+    {
+      "arm": "full",
+      "backend": "lexical",
+      "estimate": {
+        "ci": [
+          -0.2,
+          0.0
+        ],
+        "delta": -0.06666666666666667,
+        "n": 15
+      },
+      "kind": "all",
+      "metric": "history_minus_small",
+      "model": "none",
+      "split": "dev"
+    },
+    {
+      "arm": "temporal",
+      "backend": "lexical",
+      "estimate": {
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "n": 7
+      },
+      "kind": "single",
+      "metric": "history_minus_small",
+      "model": "none",
+      "split": "dev"
+    },
+    {
+      "arm": "temporal",
+      "backend": "lexical",
+      "estimate": {
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "n": 15
+      },
+      "kind": "all",
+      "metric": "history_minus_small",
+      "model": "none",
+      "split": "dev"
+    },
+    {
+      "arm": "grounded",
+      "backend": "lexical",
+      "estimate": {
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "n": 7
+      },
+      "kind": "single",
+      "metric": "history_minus_small",
+      "model": "none",
+      "split": "dev"
+    },
+    {
+      "arm": "grounded",
+      "backend": "lexical",
+      "estimate": {
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "n": 15
+      },
+      "kind": "all",
+      "metric": "history_minus_small",
+      "model": "none",
+      "split": "dev"
+    },
+    {
+      "arm": "full",
+      "backend": "lexical",
+      "estimate": {
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "n": 4
+      },
+      "kind": "comparison",
+      "metric": "history_minus_small",
+      "model": "none",
+      "split": "dev"
+    },
+    {
+      "arm": "temporal",
+      "backend": "lexical",
+      "estimate": {
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "n": 4
+      },
+      "kind": "comparison",
+      "metric": "history_minus_small",
+      "model": "none",
+      "split": "dev"
+    },
+    {
+      "arm": "grounded",
+      "backend": "lexical",
+      "estimate": {
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "n": 4
+      },
+      "kind": "comparison",
+      "metric": "history_minus_small",
+      "model": "none",
+      "split": "dev"
+    },
+    {
+      "arm": "full",
+      "backend": "lexical",
+      "estimate": {
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "n": 4
+      },
+      "kind": "narrative",
+      "metric": "history_minus_small",
+      "model": "none",
+      "split": "dev"
+    },
+    {
+      "arm": "temporal",
+      "backend": "lexical",
+      "estimate": {
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "n": 4
+      },
+      "kind": "narrative",
+      "metric": "history_minus_small",
+      "model": "none",
+      "split": "dev"
+    },
+    {
+      "arm": "grounded",
+      "backend": "lexical",
+      "estimate": {
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "delta": 0.0,
+        "n": 4
+      },
+      "kind": "narrative",
+      "metric": "history_minus_small",
+      "model": "none",
+      "split": "dev"
+    }
+  ],
+  "excluded": 15,
+  "future_leaks": 0,
+  "generated_comparison": "unrun",
+  "git_sha": "dc7a89a745404321a7971544f9a406bf51a915b8",
+  "groups": [
+    {
+      "abstained": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "arm": "full",
+      "backend": "lexical",
+      "conflict": {
+        "hits": 0,
+        "missing": 10,
+        "n": 0,
+        "rate": null
+      },
+      "coverage": {
+        "hits": 6,
+        "missing": 0,
+        "n": 10,
+        "rate": 0.6
+      },
+      "errors": 0,
+      "fallback": {
+        "hits": 0,
+        "missing": 10,
+        "n": 0,
+        "rate": null
+      },
+      "generated_exact": {
+        "hits": 0,
+        "missing": 10,
+        "n": 0,
+        "rate": null
+      },
+      "kind": "single",
+      "lookup_exact": {
+        "hits": 0,
+        "missing": 10,
+        "n": 0,
+        "rate": null
+      },
+      "model": "none",
+      "n": 10,
+      "p50_ms": 504.096849981579,
+      "p95_ms": 4218.4749699954355,
+      "snapshot": "history",
+      "split": "dev",
+      "structured": {
+        "hits": 0,
+        "missing": 10,
+        "n": 0,
+        "rate": null
+      },
+      "usage": {
+        "grader_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    {
+      "abstained": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "arm": "full",
+      "backend": "lexical",
+      "conflict": {
+        "hits": 0,
+        "missing": 20,
+        "n": 0,
+        "rate": null
+      },
+      "coverage": {
+        "hits": 11,
+        "missing": 0,
+        "n": 25,
+        "rate": 0.44
+      },
+      "errors": 0,
+      "fallback": {
+        "hits": 0,
+        "missing": 20,
+        "n": 0,
+        "rate": null
+      },
+      "generated_exact": {
+        "hits": 0,
+        "missing": 20,
+        "n": 0,
+        "rate": null
+      },
+      "kind": "all",
+      "lookup_exact": {
+        "hits": 0,
+        "missing": 20,
+        "n": 0,
+        "rate": null
+      },
+      "model": "none",
+      "n": 30,
+      "p50_ms": 819.2300000082469,
+      "p95_ms": 7010.90663999057,
+      "snapshot": "history",
+      "split": "dev",
+      "structured": {
+        "hits": 0,
+        "missing": 20,
+        "n": 0,
+        "rate": null
+      },
+      "usage": {
+        "grader_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    {
+      "abstained": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "arm": "temporal",
+      "backend": "lexical",
+      "conflict": {
+        "hits": 0,
+        "missing": 10,
+        "n": 0,
+        "rate": null
+      },
+      "coverage": {
+        "hits": 10,
+        "missing": 0,
+        "n": 10,
+        "rate": 1.0
+      },
+      "errors": 0,
+      "fallback": {
+        "hits": 0,
+        "missing": 10,
+        "n": 0,
+        "rate": null
+      },
+      "generated_exact": {
+        "hits": 0,
+        "missing": 10,
+        "n": 0,
+        "rate": null
+      },
+      "kind": "single",
+      "lookup_exact": {
+        "hits": 0,
+        "missing": 10,
+        "n": 0,
+        "rate": null
+      },
+      "model": "none",
+      "n": 10,
+      "p50_ms": 430.208349993336,
+      "p95_ms": 760.8145400037753,
+      "snapshot": "history",
+      "split": "dev",
+      "structured": {
+        "hits": 0,
+        "missing": 10,
+        "n": 0,
+        "rate": null
+      },
+      "usage": {
+        "grader_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    {
+      "abstained": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "arm": "temporal",
+      "backend": "lexical",
+      "conflict": {
+        "hits": 0,
+        "missing": 20,
+        "n": 0,
+        "rate": null
+      },
+      "coverage": {
+        "hits": 23,
+        "missing": 0,
+        "n": 25,
+        "rate": 0.92
+      },
+      "errors": 0,
+      "fallback": {
+        "hits": 0,
+        "missing": 20,
+        "n": 0,
+        "rate": null
+      },
+      "generated_exact": {
+        "hits": 0,
+        "missing": 20,
+        "n": 0,
+        "rate": null
+      },
+      "kind": "all",
+      "lookup_exact": {
+        "hits": 0,
+        "missing": 20,
+        "n": 0,
+        "rate": null
+      },
+      "model": "none",
+      "n": 30,
+      "p50_ms": 466.7431999987457,
+      "p95_ms": 1064.3590600069726,
+      "snapshot": "history",
+      "split": "dev",
+      "structured": {
+        "hits": 0,
+        "missing": 20,
+        "n": 0,
+        "rate": null
+      },
+      "usage": {
+        "grader_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    {
+      "abstained": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "arm": "grounded",
+      "backend": "lexical",
+      "conflict": {
+        "hits": 0,
+        "missing": 0,
+        "n": 10,
+        "rate": 0.0
+      },
+      "coverage": {
+        "hits": 10,
+        "missing": 0,
+        "n": 10,
+        "rate": 1.0
+      },
+      "errors": 0,
+      "fallback": {
+        "hits": 0,
+        "missing": 0,
+        "n": 10,
+        "rate": 0.0
+      },
+      "generated_exact": {
+        "hits": 0,
+        "missing": 10,
+        "n": 0,
+        "rate": null
+      },
+      "kind": "single",
+      "lookup_exact": {
+        "hits": 10,
+        "missing": 0,
+        "n": 10,
+        "rate": 1.0
+      },
+      "model": "none",
+      "n": 10,
+      "p50_ms": 418.3954000036465,
+      "p95_ms": 679.3210350035222,
+      "snapshot": "history",
+      "split": "dev",
+      "structured": {
+        "hits": 10,
+        "missing": 0,
+        "n": 10,
+        "rate": 1.0
+      },
+      "usage": {
+        "grader_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    {
+      "abstained": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "arm": "grounded",
+      "backend": "lexical",
+      "conflict": {
+        "hits": 0,
+        "missing": 0,
+        "n": 20,
+        "rate": 0.0
+      },
+      "coverage": {
+        "hits": 23,
+        "missing": 0,
+        "n": 25,
+        "rate": 0.92
+      },
+      "errors": 0,
+      "fallback": {
+        "hits": 0,
+        "missing": 0,
+        "n": 20,
+        "rate": 0.0
+      },
+      "generated_exact": {
+        "hits": 0,
+        "missing": 20,
+        "n": 0,
+        "rate": null
+      },
+      "kind": "all",
+      "lookup_exact": {
+        "hits": 19,
+        "missing": 0,
+        "n": 20,
+        "rate": 0.95
+      },
+      "model": "none",
+      "n": 30,
+      "p50_ms": 449.7323499963386,
+      "p95_ms": 1125.096469992422,
+      "snapshot": "history",
+      "split": "dev",
+      "structured": {
+        "hits": 19,
+        "missing": 0,
+        "n": 20,
+        "rate": 0.95
+      },
+      "usage": {
+        "grader_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    {
+      "abstained": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "arm": "full",
+      "backend": "lexical",
+      "conflict": {
+        "hits": 0,
+        "missing": 10,
+        "n": 0,
+        "rate": null
+      },
+      "coverage": {
+        "hits": 0,
+        "missing": 0,
+        "n": 10,
+        "rate": 0.0
+      },
+      "errors": 0,
+      "fallback": {
+        "hits": 0,
+        "missing": 10,
+        "n": 0,
+        "rate": null
+      },
+      "generated_exact": {
+        "hits": 0,
+        "missing": 10,
+        "n": 0,
+        "rate": null
+      },
+      "kind": "comparison",
+      "lookup_exact": {
+        "hits": 0,
+        "missing": 10,
+        "n": 0,
+        "rate": null
+      },
+      "model": "none",
+      "n": 10,
+      "p50_ms": 956.6107999999076,
+      "p95_ms": 1507.5052300089735,
+      "snapshot": "history",
+      "split": "dev",
+      "structured": {
+        "hits": 0,
+        "missing": 10,
+        "n": 0,
+        "rate": null
+      },
+      "usage": {
+        "grader_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    {
+      "abstained": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "arm": "temporal",
+      "backend": "lexical",
+      "conflict": {
+        "hits": 0,
+        "missing": 10,
+        "n": 0,
+        "rate": null
+      },
+      "coverage": {
+        "hits": 8,
+        "missing": 0,
+        "n": 10,
+        "rate": 0.8
+      },
+      "errors": 0,
+      "fallback": {
+        "hits": 0,
+        "missing": 10,
+        "n": 0,
+        "rate": null
+      },
+      "generated_exact": {
+        "hits": 0,
+        "missing": 10,
+        "n": 0,
+        "rate": null
+      },
+      "kind": "comparison",
+      "lookup_exact": {
+        "hits": 0,
+        "missing": 10,
+        "n": 0,
+        "rate": null
+      },
+      "model": "none",
+      "n": 10,
+      "p50_ms": 814.9365499994019,
+      "p95_ms": 1124.6047950146021,
+      "snapshot": "history",
+      "split": "dev",
+      "structured": {
+        "hits": 0,
+        "missing": 10,
+        "n": 0,
+        "rate": null
+      },
+      "usage": {
+        "grader_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    {
+      "abstained": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "arm": "grounded",
+      "backend": "lexical",
+      "conflict": {
+        "hits": 0,
+        "missing": 0,
+        "n": 10,
+        "rate": 0.0
+      },
+      "coverage": {
+        "hits": 8,
+        "missing": 0,
+        "n": 10,
+        "rate": 0.8
+      },
+      "errors": 0,
+      "fallback": {
+        "hits": 0,
+        "missing": 0,
+        "n": 10,
+        "rate": 0.0
+      },
+      "generated_exact": {
+        "hits": 0,
+        "missing": 10,
+        "n": 0,
+        "rate": null
+      },
+      "kind": "comparison",
+      "lookup_exact": {
+        "hits": 9,
+        "missing": 0,
+        "n": 10,
+        "rate": 0.9
+      },
+      "model": "none",
+      "n": 10,
+      "p50_ms": 780.8910500025377,
+      "p95_ms": 1277.080055006081,
+      "snapshot": "history",
+      "split": "dev",
+      "structured": {
+        "hits": 9,
+        "missing": 0,
+        "n": 10,
+        "rate": 0.9
+      },
+      "usage": {
+        "grader_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    {
+      "abstained": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "arm": "full",
+      "backend": "lexical",
+      "conflict": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "coverage": {
+        "hits": 5,
+        "missing": 0,
+        "n": 5,
+        "rate": 1.0
+      },
+      "errors": 0,
+      "fallback": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "generated_exact": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "kind": "narrative",
+      "lookup_exact": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "model": "none",
+      "n": 5,
+      "p50_ms": 425.77470000833273,
+      "p95_ms": 503.4557600039989,
+      "snapshot": "history",
+      "split": "dev",
+      "structured": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "usage": {
+        "grader_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    {
+      "abstained": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "arm": "temporal",
+      "backend": "lexical",
+      "conflict": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "coverage": {
+        "hits": 5,
+        "missing": 0,
+        "n": 5,
+        "rate": 1.0
+      },
+      "errors": 0,
+      "fallback": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "generated_exact": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "kind": "narrative",
+      "lookup_exact": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "model": "none",
+      "n": 5,
+      "p50_ms": 430.0787999818567,
+      "p95_ms": 505.67638000356965,
+      "snapshot": "history",
+      "split": "dev",
+      "structured": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "usage": {
+        "grader_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    {
+      "abstained": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "arm": "grounded",
+      "backend": "lexical",
+      "conflict": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "coverage": {
+        "hits": 5,
+        "missing": 0,
+        "n": 5,
+        "rate": 1.0
+      },
+      "errors": 0,
+      "fallback": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "generated_exact": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "kind": "narrative",
+      "lookup_exact": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "model": "none",
+      "n": 5,
+      "p50_ms": 439.93729999056086,
+      "p95_ms": 550.1857399940491,
+      "snapshot": "history",
+      "split": "dev",
+      "structured": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "usage": {
+        "grader_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    {
+      "abstained": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "arm": "full",
+      "backend": "lexical",
+      "conflict": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "coverage": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "errors": 0,
+      "fallback": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "generated_exact": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "kind": "impossible",
+      "lookup_exact": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "model": "none",
+      "n": 5,
+      "p50_ms": 6284.375299990643,
+      "p95_ms": 7867.0447600015905,
+      "snapshot": "history",
+      "split": "dev",
+      "structured": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "usage": {
+        "grader_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    {
+      "abstained": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "arm": "temporal",
+      "backend": "lexical",
+      "conflict": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "coverage": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "errors": 0,
+      "fallback": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "generated_exact": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "kind": "impossible",
+      "lookup_exact": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "model": "none",
+      "n": 5,
+      "p50_ms": 115.29680000967346,
+      "p95_ms": 150.46037998981774,
+      "snapshot": "history",
+      "split": "dev",
+      "structured": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "usage": {
+        "grader_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    {
+      "abstained": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "arm": "grounded",
+      "backend": "lexical",
+      "conflict": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "coverage": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "errors": 0,
+      "fallback": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "generated_exact": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "kind": "impossible",
+      "lookup_exact": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "model": "none",
+      "n": 5,
+      "p50_ms": 112.31449997285381,
+      "p95_ms": 151.81668000877835,
+      "snapshot": "history",
+      "split": "dev",
+      "structured": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "usage": {
+        "grader_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    {
+      "abstained": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "arm": "full",
+      "backend": "lexical",
+      "conflict": {
+        "hits": 0,
+        "missing": 7,
+        "n": 0,
+        "rate": null
+      },
+      "coverage": {
+        "hits": 5,
+        "missing": 0,
+        "n": 7,
+        "rate": 0.7142857142857143
+      },
+      "errors": 0,
+      "fallback": {
+        "hits": 0,
+        "missing": 7,
+        "n": 0,
+        "rate": null
+      },
+      "generated_exact": {
+        "hits": 0,
+        "missing": 7,
+        "n": 0,
+        "rate": null
+      },
+      "kind": "single",
+      "lookup_exact": {
+        "hits": 0,
+        "missing": 7,
+        "n": 0,
+        "rate": null
+      },
+      "model": "none",
+      "n": 7,
+      "p50_ms": 213.43409997643903,
+      "p95_ms": 5699.195849997335,
+      "snapshot": "small",
+      "split": "dev",
+      "structured": {
+        "hits": 0,
+        "missing": 7,
+        "n": 0,
+        "rate": null
+      },
+      "usage": {
+        "grader_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    {
+      "abstained": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "arm": "full",
+      "backend": "lexical",
+      "conflict": {
+        "hits": 0,
+        "missing": 11,
+        "n": 0,
+        "rate": null
+      },
+      "coverage": {
+        "hits": 9,
+        "missing": 0,
+        "n": 15,
+        "rate": 0.6
+      },
+      "errors": 0,
+      "fallback": {
+        "hits": 0,
+        "missing": 11,
+        "n": 0,
+        "rate": null
+      },
+      "generated_exact": {
+        "hits": 0,
+        "missing": 11,
+        "n": 0,
+        "rate": null
+      },
+      "kind": "all",
+      "lookup_exact": {
+        "hits": 0,
+        "missing": 11,
+        "n": 0,
+        "rate": null
+      },
+      "model": "none",
+      "n": 15,
+      "p50_ms": 233.81659999722615,
+      "p95_ms": 2842.5935399864024,
+      "snapshot": "small",
+      "split": "dev",
+      "structured": {
+        "hits": 0,
+        "missing": 11,
+        "n": 0,
+        "rate": null
+      },
+      "usage": {
+        "grader_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    {
+      "abstained": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "arm": "temporal",
+      "backend": "lexical",
+      "conflict": {
+        "hits": 0,
+        "missing": 7,
+        "n": 0,
+        "rate": null
+      },
+      "coverage": {
+        "hits": 7,
+        "missing": 0,
+        "n": 7,
+        "rate": 1.0
+      },
+      "errors": 0,
+      "fallback": {
+        "hits": 0,
+        "missing": 7,
+        "n": 0,
+        "rate": null
+      },
+      "generated_exact": {
+        "hits": 0,
+        "missing": 7,
+        "n": 0,
+        "rate": null
+      },
+      "kind": "single",
+      "lookup_exact": {
+        "hits": 0,
+        "missing": 7,
+        "n": 0,
+        "rate": null
+      },
+      "model": "none",
+      "n": 7,
+      "p50_ms": 193.94900000770576,
+      "p95_ms": 217.27601000748106,
+      "snapshot": "small",
+      "split": "dev",
+      "structured": {
+        "hits": 0,
+        "missing": 7,
+        "n": 0,
+        "rate": null
+      },
+      "usage": {
+        "grader_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    {
+      "abstained": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "arm": "temporal",
+      "backend": "lexical",
+      "conflict": {
+        "hits": 0,
+        "missing": 11,
+        "n": 0,
+        "rate": null
+      },
+      "coverage": {
+        "hits": 15,
+        "missing": 0,
+        "n": 15,
+        "rate": 1.0
+      },
+      "errors": 0,
+      "fallback": {
+        "hits": 0,
+        "missing": 11,
+        "n": 0,
+        "rate": null
+      },
+      "generated_exact": {
+        "hits": 0,
+        "missing": 11,
+        "n": 0,
+        "rate": null
+      },
+      "kind": "all",
+      "lookup_exact": {
+        "hits": 0,
+        "missing": 11,
+        "n": 0,
+        "rate": null
+      },
+      "model": "none",
+      "n": 15,
+      "p50_ms": 207.8849999816157,
+      "p95_ms": 422.7485800045542,
+      "snapshot": "small",
+      "split": "dev",
+      "structured": {
+        "hits": 0,
+        "missing": 11,
+        "n": 0,
+        "rate": null
+      },
+      "usage": {
+        "grader_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    {
+      "abstained": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "arm": "grounded",
+      "backend": "lexical",
+      "conflict": {
+        "hits": 0,
+        "missing": 0,
+        "n": 7,
+        "rate": 0.0
+      },
+      "coverage": {
+        "hits": 7,
+        "missing": 0,
+        "n": 7,
+        "rate": 1.0
+      },
+      "errors": 0,
+      "fallback": {
+        "hits": 0,
+        "missing": 0,
+        "n": 7,
+        "rate": 0.0
+      },
+      "generated_exact": {
+        "hits": 0,
+        "missing": 7,
+        "n": 0,
+        "rate": null
+      },
+      "kind": "single",
+      "lookup_exact": {
+        "hits": 7,
+        "missing": 0,
+        "n": 7,
+        "rate": 1.0
+      },
+      "model": "none",
+      "n": 7,
+      "p50_ms": 194.24219999928027,
+      "p95_ms": 205.68713999236934,
+      "snapshot": "small",
+      "split": "dev",
+      "structured": {
+        "hits": 7,
+        "missing": 0,
+        "n": 7,
+        "rate": 1.0
+      },
+      "usage": {
+        "grader_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    {
+      "abstained": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "arm": "grounded",
+      "backend": "lexical",
+      "conflict": {
+        "hits": 0,
+        "missing": 0,
+        "n": 11,
+        "rate": 0.0
+      },
+      "coverage": {
+        "hits": 15,
+        "missing": 0,
+        "n": 15,
+        "rate": 1.0
+      },
+      "errors": 0,
+      "fallback": {
+        "hits": 0,
+        "missing": 0,
+        "n": 11,
+        "rate": 0.0
+      },
+      "generated_exact": {
+        "hits": 0,
+        "missing": 11,
+        "n": 0,
+        "rate": null
+      },
+      "kind": "all",
+      "lookup_exact": {
+        "hits": 10,
+        "missing": 0,
+        "n": 11,
+        "rate": 0.9090909090909091
+      },
+      "model": "none",
+      "n": 15,
+      "p50_ms": 212.53580000484362,
+      "p95_ms": 450.5278300028294,
+      "snapshot": "small",
+      "split": "dev",
+      "structured": {
+        "hits": 10,
+        "missing": 0,
+        "n": 11,
+        "rate": 0.9090909090909091
+      },
+      "usage": {
+        "grader_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    {
+      "abstained": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "arm": "full",
+      "backend": "lexical",
+      "conflict": {
+        "hits": 0,
+        "missing": 4,
+        "n": 0,
+        "rate": null
+      },
+      "coverage": {
+        "hits": 0,
+        "missing": 0,
+        "n": 4,
+        "rate": 0.0
+      },
+      "errors": 0,
+      "fallback": {
+        "hits": 0,
+        "missing": 4,
+        "n": 0,
+        "rate": null
+      },
+      "generated_exact": {
+        "hits": 0,
+        "missing": 4,
+        "n": 0,
+        "rate": null
+      },
+      "kind": "comparison",
+      "lookup_exact": {
+        "hits": 0,
+        "missing": 4,
+        "n": 0,
+        "rate": null
+      },
+      "model": "none",
+      "n": 4,
+      "p50_ms": 457.45020000322256,
+      "p95_ms": 595.6776299834019,
+      "snapshot": "small",
+      "split": "dev",
+      "structured": {
+        "hits": 0,
+        "missing": 4,
+        "n": 0,
+        "rate": null
+      },
+      "usage": {
+        "grader_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    {
+      "abstained": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "arm": "temporal",
+      "backend": "lexical",
+      "conflict": {
+        "hits": 0,
+        "missing": 4,
+        "n": 0,
+        "rate": null
+      },
+      "coverage": {
+        "hits": 4,
+        "missing": 0,
+        "n": 4,
+        "rate": 1.0
+      },
+      "errors": 0,
+      "fallback": {
+        "hits": 0,
+        "missing": 4,
+        "n": 0,
+        "rate": null
+      },
+      "generated_exact": {
+        "hits": 0,
+        "missing": 4,
+        "n": 0,
+        "rate": null
+      },
+      "kind": "comparison",
+      "lookup_exact": {
+        "hits": 0,
+        "missing": 4,
+        "n": 0,
+        "rate": null
+      },
+      "model": "none",
+      "n": 4,
+      "p50_ms": 390.9745999990264,
+      "p95_ms": 454.59336001076736,
+      "snapshot": "small",
+      "split": "dev",
+      "structured": {
+        "hits": 0,
+        "missing": 4,
+        "n": 0,
+        "rate": null
+      },
+      "usage": {
+        "grader_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    {
+      "abstained": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "arm": "grounded",
+      "backend": "lexical",
+      "conflict": {
+        "hits": 0,
+        "missing": 0,
+        "n": 4,
+        "rate": 0.0
+      },
+      "coverage": {
+        "hits": 4,
+        "missing": 0,
+        "n": 4,
+        "rate": 1.0
+      },
+      "errors": 0,
+      "fallback": {
+        "hits": 0,
+        "missing": 0,
+        "n": 4,
+        "rate": 0.0
+      },
+      "generated_exact": {
+        "hits": 0,
+        "missing": 4,
+        "n": 0,
+        "rate": null
+      },
+      "kind": "comparison",
+      "lookup_exact": {
+        "hits": 3,
+        "missing": 0,
+        "n": 4,
+        "rate": 0.75
+      },
+      "model": "none",
+      "n": 4,
+      "p50_ms": 421.15840000042226,
+      "p95_ms": 491.4302849880187,
+      "snapshot": "small",
+      "split": "dev",
+      "structured": {
+        "hits": 3,
+        "missing": 0,
+        "n": 4,
+        "rate": 0.75
+      },
+      "usage": {
+        "grader_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    {
+      "abstained": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "arm": "full",
+      "backend": "lexical",
+      "conflict": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "coverage": {
+        "hits": 4,
+        "missing": 0,
+        "n": 4,
+        "rate": 1.0
+      },
+      "errors": 0,
+      "fallback": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "generated_exact": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "kind": "narrative",
+      "lookup_exact": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "model": "none",
+      "n": 4,
+      "p50_ms": 222.83695000805892,
+      "p95_ms": 244.24772999773268,
+      "snapshot": "small",
+      "split": "dev",
+      "structured": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "usage": {
+        "grader_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    {
+      "abstained": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "arm": "temporal",
+      "backend": "lexical",
+      "conflict": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "coverage": {
+        "hits": 4,
+        "missing": 0,
+        "n": 4,
+        "rate": 1.0
+      },
+      "errors": 0,
+      "fallback": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "generated_exact": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "kind": "narrative",
+      "lookup_exact": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "model": "none",
+      "n": 4,
+      "p50_ms": 221.2749499885831,
+      "p95_ms": 239.64734501059866,
+      "snapshot": "small",
+      "split": "dev",
+      "structured": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "usage": {
+        "grader_tokens": 0,
+        "total_tokens": 0
+      }
+    },
+    {
+      "abstained": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "arm": "grounded",
+      "backend": "lexical",
+      "conflict": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "coverage": {
+        "hits": 4,
+        "missing": 0,
+        "n": 4,
+        "rate": 1.0
+      },
+      "errors": 0,
+      "fallback": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "generated_exact": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "kind": "narrative",
+      "lookup_exact": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "model": "none",
+      "n": 4,
+      "p50_ms": 245.17359999299515,
+      "p95_ms": 257.375689993205,
+      "snapshot": "small",
+      "split": "dev",
+      "structured": {
+        "hits": 0,
+        "missing": 0,
+        "n": 0,
+        "rate": null
+      },
+      "usage": {
+        "grader_tokens": 0,
+        "total_tokens": 0
+      }
+    }
+  ],
+  "invalid_sources": 0,
+  "judgments": "unrun",
+  "label_hashes": {
+    "dev": "9cdb85b80db372ddd3134d673817e2034d39beec455bec56a9b6fc7faae7ead9",
+    "dev.reviews": "4d3673bd61e71a17a29c0b3e6789905dd8a1b4a0aa8232aceefabdb635f0d06c"
+  },
+  "limitations": [
+    "Small samples",
+    "Questions about the same issuer may be correlated"
+  ],
+  "lookup_measured": false,
+  "manifest": "d583fb6b4cfcf596803105320e7198d11d5a17bca805ded6fd9fd7df39e41de6",
+  "matched": 15,
+  "models": {
+    "BAAI/bge-base-en-v1.5": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a",
+    "BAAI/bge-reranker-base": "2cfc18c9415c912f9d8155881c133215df768a70"
+  },
+  "retrieval_measured": false,
+  "reviewed": 30,
+  "settings": {
+    "candidates": 50,
+    "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "final_k": 10,
+    "generator": "gpt-4o-mini",
+    "git_sha": "dc7a89a745404321a7971544f9a406bf51a915b8",
+    "offline_retries": 0,
+    "online_retries": 0,
+    "prompt_sha256": "134cc1638c4d1416cbbd534f14f1d84c1289e4155816f347d02bc508dd35484d",
+    "reranker": null,
+    "retriever": "bm25+statement",
+    "temperature": 0
+  },
+  "snapshots": {
+    "history": "0b09e71a63511d8ac76aa0a7cc598f4364dd371d83f9baaa1a0464031836bcb3",
+    "small": "e0155f062720e239b6f6dceea2631e22754ac0b8a2f243a71da43de5142e0dcd"
+  },
+  "status": "pilot",
+  "supplemental": true,
+  "uncited_numbers": 0
+}

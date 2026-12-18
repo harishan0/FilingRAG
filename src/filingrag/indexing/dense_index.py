@@ -76,6 +76,19 @@ class DenseIndex:
             index.add(embeddings)
         self._index = index
 
+    @classmethod
+    def from_vectors(cls, chunks: list[ChunkRecord], vectors: np.ndarray, model: SentenceTransformer) -> DenseIndex:
+        """Bind a validated matrix in the same row order as the snapshot chunks."""
+        instance = cls()
+        instance._model = model
+        if vectors.shape != (len(chunks), instance._embedding_dim()):
+            raise ValueError("Vector shape does not match chunks and model")
+        instance._chunk_ids = [c.chunk_id for c in chunks]
+        instance._chunks = {c.chunk_id: c for c in chunks}
+        instance._index = faiss.IndexFlatIP(instance._embedding_dim())
+        instance._index.add(np.ascontiguousarray(vectors, dtype=np.float32))
+        return instance
+
     def save(self) -> None:
         """Persist the FAISS index and chunk metadata to disk."""
         ensure_dirs()
@@ -141,7 +154,7 @@ class DenseIndex:
         total = self._index.ntotal
         has_filters = bool(
             filters
-            and (filters.tickers or filters.doc_types or filters.fiscal_periods)
+            and (filters.tickers or filters.doc_types or filters.fiscal_periods or filters.accessions)
         )
         fetch_k = total if has_filters else min(k, total)
 

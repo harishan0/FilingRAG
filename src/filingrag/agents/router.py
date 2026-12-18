@@ -5,25 +5,35 @@ from __future__ import annotations
 import json
 import re
 
-from filingrag.config import LLM_MODEL, OPENAI_API_KEY
+import yaml
+
+from filingrag.config import LLM_MODEL, OPENAI_API_KEY, TICKERS_CONFIG
 from filingrag.schemas import RouteResult
 
-KNOWN_TICKERS = [
-    "MU", "IREN", "NBIS", "NVDA", "AVGO", "SMCI", "META", "AMZN", "GOOGL", "DUOL",
-]
+_COMPANIES = yaml.safe_load(TICKERS_CONFIG.read_text(encoding="utf-8"))["tickers"]
+KNOWN_TICKERS = [row["ticker"] for row in _COMPANIES]
+_ALIASES = {
+    "NVIDIA": "NVDA", "MICRON": "MU", "AMAZON": "AMZN", "ALPHABET": "GOOGL",
+    "GOOGLE": "GOOGL", "BROADCOM": "AVGO", "DUOLINGO": "DUOL",
+    "IRIS ENERGY": "IREN", "NEBIUS": "NBIS", "SUPER MICRO": "SMCI",
+}
+_ISSUERS = {k: v for k, v in _ALIASES.items() if v in KNOWN_TICKERS}
+for row in _COMPANIES:
+    _ISSUERS[row["ticker"]] = row["ticker"]
+    _ISSUERS[row["name"].upper().rstrip(".")] = row["ticker"]
+_ISSUER = re.compile(
+    r"\b(?:" + "|".join(map(re.escape, sorted(_ISSUERS, key=len, reverse=True))) + r")\b",
+    re.IGNORECASE,
+)
+
+
+def issuer_mentions(question: str) -> list[tuple[int, int, str]]:
+    """Return character offsets so period routing can retain clause boundaries."""
+    return [(m.start(), m.end(), _ISSUERS[m[0].upper()]) for m in _ISSUER.finditer(question)]
 
 
 def _heuristic_route(question: str) -> RouteResult:
-    q = question.upper()
-    tickers = [t for t in KNOWN_TICKERS if re.search(rf"\b{t}\b", q)]
-    aliases = {
-        "NVIDIA": "NVDA", "MICRON": "MU", "AMAZON": "AMZN", "ALPHABET": "GOOGL",
-        "GOOGLE": "GOOGL", "BROADCOM": "AVGO", "DUOLINGO": "DUOL",
-        "IRIS ENERGY": "IREN", "NEBIUS": "NBIS", "SUPER MICRO": "SMCI",
-    }
-    for name, ticker in aliases.items():
-        if name in q and ticker not in tickers:
-            tickers.append(ticker)
+    tickers = list(dict.fromkeys(t for _, _, t in issuer_mentions(question)))
 
     lower = question.lower()
     doc_types: list[str] = []

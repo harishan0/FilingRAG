@@ -43,6 +43,11 @@ class ChunkRecord:
     filed_date: str
     source_path: str
     doc_id: str = ""
+    accession: str = ""
+    digest: str = ""
+    source_url: str = ""
+    start: int = 0
+    stop: int = 0
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -62,8 +67,11 @@ class RetrievalFilters:
     tickers: list[str] = field(default_factory=list)
     doc_types: list[str] = field(default_factory=list)
     fiscal_periods: list[str] = field(default_factory=list)
+    accessions: list[str] = field(default_factory=list)
 
     def matches(self, chunk: ChunkRecord) -> bool:
+        if self.accessions and chunk.accession not in self.accessions:
+            return False
         if self.tickers and chunk.ticker not in self.tickers:
             return False
         if self.doc_types and chunk.doc_type not in self.doc_types:

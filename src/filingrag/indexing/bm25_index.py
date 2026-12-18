@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterator
 import pickle
 import re
 from pathlib import Path
@@ -82,6 +83,10 @@ class BM25Index:
             instance._bm25 = None
 
         return instance
+
+    def matching_chunks(self, filters: RetrievalFilters) -> Iterator[ChunkRecord]:
+        """Yield only chunks inside the current retrieval scope."""
+        return (chunk for chunk in self._chunks.values() if filters.matches(chunk))
 
     def search(
         self,

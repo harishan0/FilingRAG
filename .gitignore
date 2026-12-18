@@ -1,5 +1,18 @@
 # Environment
 .env
+.env.*
+!.env.example
+*.env
+.aws/
+.ssh/
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+secrets.json
+credentials.json
 .venv/
 venv/
 env/
@@ -13,6 +26,19 @@ data/**
 !data/raw/transcripts/manual/README.md
 *.faiss
 *.pkl
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db
+*.safetensors
+faiss.index
+
+# Private benchmark inputs and local review artifacts
+/eval/phase_a/held*.jsonl
+.superpowers/
+.codex/
+gitleaks-report*.json
+*.log
 
 # Python
 __pycache__/

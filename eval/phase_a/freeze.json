@@ -1,0 +1,15 @@
+{
+  "counts": {
+    "dev": 30,
+    "held": 30
+  },
+  "hashes": {
+    "dev": "9cdb85b80db372ddd3134d673817e2034d39beec455bec56a9b6fc7faae7ead9",
+    "dev.reviews": "4d3673bd61e71a17a29c0b3e6789905dd8a1b4a0aa8232aceefabdb635f0d06c",
+    "held": "d6f41dd284de83be30278a757adfe66c74b59619e8961ce8d85ffc5db323466d",
+    "held.reviews": "313c8e9ecae539849e7a32c1d7cf33c9b7657e018c1802d1bc968671db75226a"
+  },
+  "release": "history-v1",
+  "reviewed": 60,
+  "snapshot": "0b09e71a63511d8ac76aa0a7cc598f4364dd371d83f9baaa1a0464031836bcb3"
+}

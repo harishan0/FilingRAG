@@ -1,0 +1,38 @@
+{
+  "filings": [
+    [
+      "0000000001",
+      "ZZZ",
+      "early",
+      "10-Q",
+      "https://example.org/q",
+      "2025-05-01",
+      "2025-04-26",
+      2026,
+      "Q1",
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    [
+      "0000000001",
+      "ZZZ",
+      "later",
+      "10-K",
+      "https://example.org/k",
+      "2026-02-26",
+      "2026-01-31",
+      2026,
+      "FY",
+      "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    ]
+  ],
+  "legacy": {
+    "chunk_id": "demo",
+    "text": "profit",
+    "ticker": "ZZZ",
+    "doc_type": "10-Q",
+    "fiscal_period": "Q1-2026",
+    "section": "Income",
+    "filed_date": "2025-05-01",
+    "source_path": "demo.txt"
+  }
+}

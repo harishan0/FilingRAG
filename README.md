@@ -4,7 +4,29 @@ Agentic RAG over SEC filings (and optional earnings transcripts): hybrid search 
 
 **Public corpus policy:** this repo does **not** ship downloaded SEC filings, indexes, or raw eval transcripts. Real data is fetched locally; a synthetic seed script supports offline smoke tests.
 
-## Eval results (above the fold)
+## Point-in-time SEC research
+
+The Phase A snapshot covers **165 filings from nine issuers** over five years. Ask for a reported value, compare two fiscal years or reconstruct what had been filed by a date. Inspect the period, source URL, statement concept, formula and ranked evidence in the JSON response.
+
+On the 30-question development set, the offline BM25 pilot retrieved complete evidence for **23/25** answerable questions with period filtering and **11/25** with issuer filtering. Structured lookup answered **19/20** numerical questions exactly. The questions informed development. The full hybrid evaluation and holdout are pending.
+
+With the local `history` snapshot, try these offline queries from the project root.
+
+```bash
+python scripts/query.py "Compare META net income FY2024 and FY2025" --snapshot history --pipeline grounded --lexical
+python scripts/query.py "Meta Q3 and FY2025 reported capex" --snapshot history --pipeline temporal --as-of 2025-12-31 --lexical --json
+python scripts/query.py "NVIDIA quarter ended 2026-04-26" --snapshot history --pipeline temporal --lexical --json
+```
+
+The first query prints both values, the absolute difference and the two underlying fact IDs. The second excludes the annual actual until its filing date. The third uses NVIDIA's fiscal quarter.
+
+`--lexical` selects a BM25 preview with statement-row hints. Remove it for pinned dense retrieval, fusion and cross-encoder reranking. Snapshot commands default to offline execution. With `--lexical` removed, the optional `--online` flag allows paid model calls and sends the question and selected filing excerpts to the configured provider. The original commands without a snapshot retain their existing behavior.
+
+See the [Phase A experiment and reproduction guide](docs/phase_a_report.md) for the frozen inputs, benchmark, results and remaining limitations.
+
+The [development labels](eval/phase_a/dev.jsonl) and [aggregate pilot results](docs/phase_a_pilot.json) are public. The held-out prompts, reference answers and review records remain private. Public checkouts can run the development pilot.
+
+## Historical evaluation on 27 filings
 
 Local run on a **27-document real SEC corpus** (9 tickers × latest 10-K + 2× 10-Q) over **30 labeled questions**, scored with OpenAI `gpt-4o-mini` as generator + judge. Aggregate metrics only; raw `data/eval_results/*.jsonl` (which embed filing excerpts) stay local and gitignored.
 
@@ -74,6 +96,8 @@ Edit `.env`:
 - `OPENAI_API_KEY` — needed for full agentic answers and LLM eval (optional for offline retrieval smoke)
 - `SEC_USER_AGENT` — e.g. `FilingRAG your-email@example.com` (required for EDGAR)
 
+Keep credentials in the local environment or ignored `.env` file. The SEC downloader sends the identity you configure to the SEC. Generate legacy indexes locally. Only load pickle and FAISS artifacts from a trusted source.
+
 ### Option A — offline synthetic demo (no API key, no SEC)
 
 ```bash
@@ -123,7 +147,8 @@ Tickers in [config/tickers.yaml](config/tickers.yaml): **MU, IREN, NBIS, NVDA, A
 
 | Tracked | Gitignored (regenerate locally) |
 |---|---|
-| Source, scripts, config, docs | `.env` |
+| Source, scripts, config, docs | `.env`, local secrets and private keys |
+| Development labels, metadata pins and aggregate reports | Held-out labels, local traces and review artifacts |
 | `eval/questions.jsonl` (labels only) | `data/raw/sec/**` (EDGAR text) |
 | `data/raw/transcripts/manual/README.md` | Indexes, chunks, eval JSONL/CSV under `data/` |
 | Synthetic seed script | Model / HF caches |

@@ -9,11 +9,11 @@ from filingrag.config import CHUNKS_PATH
 from filingrag.schemas import ChunkRecord
 
 
-def write_chunks(chunks: list[ChunkRecord], path: Path | None = None) -> Path:
+def write_chunks(chunks: list[ChunkRecord], path: Path | None = None, *, newline: str | None = None) -> Path:
     """Write chunks to JSONL."""
     out = path or CHUNKS_PATH
     out.parent.mkdir(parents=True, exist_ok=True)
-    with out.open("w", encoding="utf-8") as f:
+    with out.open("w", encoding="utf-8", newline=newline) as f:
         for chunk in chunks:
             f.write(json.dumps(chunk.to_dict(), ensure_ascii=False) + "\n")
     return out
